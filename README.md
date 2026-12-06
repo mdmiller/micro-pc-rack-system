@@ -1,13 +1,15 @@
 # Micro-PC rack system
 
 3D-printable 19" rack mounting for 1-litre micro PCs. The current design is a 1U
-shelf holding two machines side by side, front-loading, with keystone jacks for
-console video at the front and a bay for the power bricks at the rear of each tray.
+shelf holding two machines side by side, front-loading, with a bay for the power
+bricks at the rear of each tray. It prints as two trays that bolt together down the
+middle; the gap between the machines is an open trough for cable slack.
 
 ![Assembled shelf](docs/preview.png)
 
-**Status:** v3.1 plus the review fixes logged in [DECISIONS.md](docs/DECISIONS.md) (D21–D31),
-verified in CAD. Nothing printed yet.
+**Status:** v4 (D35): the front keystone jacks are gone and the shelf is down from ten
+printed pieces to six. Bay, lip, rear-stop, ear and brick-bay dimensions are unchanged
+from the PLA prototype that was test-fitted (#24). Verified in CAD; v4 not printed yet.
 
 ## What it has to do
 
@@ -17,8 +19,9 @@ explains how each one shaped it.
 1. Two 1L micro PCs in 1U of a 19" rack, lying flat, fronts facing out.
 2. Mixed models: currently one Lenovo Tiny (179 × 183 × 34.5 mm) and one Dell
    OptiPlex 7060 Micro (182 × 178 × 36 mm).
-3. Front keystone jacks for DP/HDMI pass-through — console access without reaching
-   behind the rack. Video only; networking comes in from the rear (usually SFP).
+3. *Withdrawn 2026-12-06 (D35).* Was: front keystone jacks for DP/HDMI pass-through.
+   The jacks cost more in complexity and weak spots than console access at the shelf
+   was worth. The number stays so older decisions still point at the right thing.
 4. Each machine removable from the front without disturbing the other.
 5. A rear stop to locate each machine.
 6. Power bricks and cord management on the shelf itself.
@@ -35,6 +38,7 @@ stl/                     binary STLs, pre-oriented for printing; regenerate with
 build.sh                 renders every part from the source
 tests/run.sh             interference, clearance and alignment checks
 tools/canon_stl.py       makes STL output stable, so git diffs mean real changes
+tools/stiffness.py       how far the middle of the shelf sags, by material and option (D35)
 docs/BUILD.md            parts, bill of materials, assembly, servicing
 docs/DECISIONS.md        why the design is the way it is
 docs/prior-art.md        survey of public designs and what was learned from them
@@ -45,6 +49,7 @@ docs/prior-art.md        survey of public designs and what was learned from them
 ```
 bash build.sh                                    # all parts
 openscad -o stl/tray_left.stl -D 'part="tray_left"' cad/rack_1u_micro.scad
+uv run tools/stiffness.py                        # the sag table in D35
 ```
 
 Change dimensions in the source, not in the STLs. `build.sh` writes STLs in a canonical
@@ -64,24 +69,25 @@ only in [docs/DECISIONS.md](docs/DECISIONS.md). Development continues here with 
 Code; later delivered designs get their own tags. **Run
 `bash tests/run.sh` after changing any parameter** — it checks every part pair on
 both sides for collisions, that each machine still slides out, that screw holes
-still line up, and that each part prints in its exported orientation with no overhang
-beyond the known bridges and the features listed as needing support.
+still line up, that every nut can be put in and every bolt reached, and that each part
+prints in its exported orientation with no overhang beyond the known bridges and the
+features listed as needing support.
 
 Questions and test-fit results are best as GitHub issues, one per topic, with photos
 where relevant.
 
 ## Open items
 
-- [ ] Caliper-check the steel bracket before printing both trays: the 23.8 mm hole-row
-      spacing (`brk_row_dz`), and the bend-to-first-hole distance, which was never on the
-      drawing (`ear_c0` assumes ~15 mm; the ±8 mm slots absorb small errors).
-- [ ] Print one tray first and test-fit both machines.
+- [ ] Print the two `fit_joint` pieces (a few minutes each) and bolt them together
+      before printing a tray: they check the nut slots, the counterbores and that the
+      holes meet.
+- [ ] Measure the sag: with the shelf racked and the bricks in, measure the height of
+      the front centre, slide both machines in, and measure again. The model says the
+      machines add about 1.2 mm in PLA and 2.0 mm in PETG (D35). That one number
+      decides whether plain PETG is enough, or the trays want a stiffer filament or a
+      bar across the front.
 - [ ] Watch temperatures for the first few weeks — see the thermal note in
       DECISIONS.md.
-- [ ] Choose a keystone coupler per machine: slim-head HDMI or mini-DP (standard-head
-      plugs don't fit; see BUILD.md and D26).
-- [ ] Measure each machine's rubber-foot positions, so the floor vents can leave solid
-      runners under them (#15).
 - [ ] Get the MS-01 power adapter dimensions, then design the 2U shelf.
 
 ## Licence

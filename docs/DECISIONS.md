@@ -31,6 +31,8 @@ the way are noted where they happened and collected under Corrections at the end
 | 2026-09-25 | Both bricks calipered, smaller than D15 assumed in every axis; strap row moved so it holds them (D33). |
 | 2026-09-23 | Rear stop reaches the Dell, stiffer front lip, chamfered floor vents (D32). |
 | 2026-09-26 | Tray and brick bay print as one part, with a glued rear beam across both; centre sag from ~11 mm to ~2.9 (D34). |
+| 2026-10 | PLA prototype printed and test-fitted with both machines, both bricks and the steel ears (#24). Bays, lips, stops, straps and ear slots fit. Keystones troublesome; rear cabling tight. |
+| 2026-12-06 | Keystone jacks dropped (requirement 3 withdrawn). Two trays bolted together, rear beam printed in, centre trough for cables; ten printed pieces down to six. Stiffness modelled (D35). |
 
 ---
 
@@ -43,6 +45,7 @@ too close to a 220 mm bed — and was rejected before delivery. v2 moved to a to
 screwed into the inner walls (215 mm trays). v3 is 201 mm (203 in v3.1), because the steel ears
 (D8) remove the printed ear entirely.
 *Since D34 each tray includes its brick bay and is 211 × 316 mm; the 220 mm bed goal is dropped.*
+*Since D35 there is no keystone module: the two trays (236 and 203 × 316 mm) bolt to each other.*
 
 ### D2 — PC faces flush in full-width openings
 Each bay's front opening is the full bay width, so power buttons, front USB and jacks
@@ -62,6 +65,7 @@ Two jacks, one per machine, for DP/HDMI couplers. Networking stays at the rear.
 In v3 the jacks are rotated 90° and stacked: the thicker outer walls (D9) cost 12 mm
 of width that had to come from the centre column, and side-by-side jacks would have
 left 2.6 mm edges. Stacked needs ~29 mm; the column is 40 in v3, 36 in v3.1 (D19) and 33 after D28. Rear-plug clearance for this layout: D26.
+*Withdrawn in D35: there are no keystones. The 33 mm column is now the cable trough.*
 
 ---
 
@@ -115,6 +119,8 @@ opening. **Correction (D28):** that counted the steel but not the bolt heads. Ve
 ### D10 — Centre tie at front and rear
 Keystone module (front) and tie plate (rear) both bolt across the two inner walls.
 *D34 adds a rear beam glued in across both trays.*
+*D35 replaces the keystone module and tie plate with six bolts straight through the
+two trays, and prints the rear beam as part of them.*
 Field evidence later confirmed this matters: users of the closest public design found
 it needs support in the centre once racked (see prior-art.md).
 
@@ -299,6 +305,7 @@ confirmed it fit. It never asked how the nut got there. Replaced by:
   proves the other two can fail.
 
 ### D23 — Open rear, cable floor, zip-tie anchors (2026-09-21)
+*The cable floor and its ledges are gone since D35: the trough has its own floor.*
 **Rear stop.** The hook's web was a solid plate 64 mm wide and 33 mm tall, flush
 against the middle third of each machine's rear face (about 32% of it), where the
 ports and exhaust are. That conflicts with requirement 3's rear video cables and with
@@ -377,6 +384,7 @@ because a mismatched build is still geometrically correct, just noisy in git. Th
 2021.01 stable release was never in use here.
 
 ### D26 — Rear video plug clearance (2026-09-21, issue #6)
+*Moot since D35: no keystones, so no rear video plugs at the front of the shelf.*
 The rotated, stacked jacks (D4) put each rear plug on its long edge, 18.8 mm apart,
 between the keystone flange above (underside at z = 39, back to y = 36) and the
 cable floor below. Plugs were modelled as blocks at two coupler depths (rear face 24
@@ -416,7 +424,7 @@ coupler depths. The first two failed before this change. `flange_over_relief` ch
 that 2 mm of flange remains.
 
 ### D27 — Brace the keystone panel and the brick bay tabs (2026-09-21, issue #11)
-*The brick bay tabs and their braces are gone since D34.*
+*The brick bay tabs and their braces are gone since D34, and the keystone panel since D35.*
 Two parts behave like vertical posts loaded across their print layers. The numbers
 are hand calculations with rounded loads; the ratios are what matter.
 
@@ -448,6 +456,8 @@ braces to 6 mm makes it fail. `bb_driver_clear_L` keeps the M3 heads and the scr
 path along y clear.
 
 ### D28 — Clearance in the rack opening (2026-09-21, issue #5)
+*The 439 mm body and its 2.2 mm per side stand. Since D35 the 33 mm column is the cable
+trough (`trough_w`), and the keystone latch reasoning below no longer applies.*
 With the steel ears fitted, the shelf is widest across the M4 button heads: body
 + 2 × 1.5 mm web + 2 × 2.2 mm head. At 442 mm that was 449.4 mm. The rack's clear width
 between the front rails was measured at 450.85 mm (17¾", two tapes), leaving 0.7 mm
@@ -665,6 +675,11 @@ it's zero. The D30 velcro checks and the D31 overhang allow-list now read the st
 parameters instead of literals.
 
 ### D34 — One-piece trays and a glued rear beam (2026-09-26)
+*Since D35 the rear beam is printed as part of the trays and bolted at the centre joint,
+not glued in; the keystone, tie plate and cable floor mentioned below are gone. The sag
+figures here came from a model that was not kept. D35's model, which is in the repo,
+gives 4.0 mm for this same geometry where this entry says 2.9: compare figures within
+one model, not across the two.*
 **Problem.** The shelf hangs from the ears on its outer walls. Only the trays' vented
 3 mm floors hold up the middle. A grillage model of one half-shelf (machine, brick and
 self-weight; tied at the keystone and tie plate; solid plastic, E = 2000 MPa) puts the
@@ -722,3 +737,139 @@ longer unbolt (D16). Filament rises by ~270 cm³.
 - `lead_window`: open.
 - `rear_open`: nothing stands above the beam across the rear, between the outer walls.
 - `brick_in_bay_i` now counts the beam as well as the tray.
+
+### D35 — No keystones; two bolted trays; the centre becomes a cable trough (2026-12-06)
+**Requirement 3 is withdrawn.** The front keystone jacks were the most complicated and
+weakest part of the shelf, and the prototype (#24) showed it: the receivers didn't
+hold a jack square, the DisplayPort couplers are an odd shape and expensive, and the
+slim-plug rules of D26 followed from them. Console access will be handled elsewhere in
+the rack. Everything that existed for the jacks goes with them: the keystone module, the
+cable floor that carried the video leads to it, its ledges, the flange relief, the
+braces, and the tie plate that paired with the keystone flange.
+
+**What takes their place.** Something still has to join the two trays, and the 33 mm
+between the machines still has to be there, because the body width is set by the rack
+(D28). So:
+
+- **The trays bolt to each other.** The left tray now includes the centre: a blank
+  face, a floor, and a 5 mm joint wall. The right tray's inner wall sits flat against
+  that wall and six M4 × 16 bolts clamp them, at three stations (front, behind the
+  machines, just ahead of the rear beam), a low and a high bolt at each. Bolts go in
+  from inside the right-hand bay into counterbores 0.4 mm below the wall. Nuts drop
+  into slots from the top of the trough, where a 7.3 mm slot stops a 7.0 mm nut turning.
+- **The rear beam is printed in.** Each tray carries its half, and the beam crosses
+  the centre as part of the left tray. D34 found that two separate ribs hinge at the
+  seam; here the seam is a bolted face 300 mm long with a bolt pair right at the beam,
+  so the two halves act as one. No glue, and the shelf comes apart again.
+- **The centre is an open trough**, 28 mm wide and 36 deep, running the length of the
+  shelf. The prototype's two cabling problems (#24) were the bricks' spare DC lead,
+  which had nowhere to go but on top of the brick, and the only way out of the back
+  being the 11 mm over the rear beam. The spare lead now folds into the trough between
+  the machines, and the trough runs out through the rear beam under an arch: a window
+  28 mm wide, 11 mm tall at the sides and 25 at the crown, with 4 mm of beam left over
+  it and the floor under it. Under a symmetric load the beam's centre carries bending
+  only, which those two strips take as a push and a pull 29 mm apart (a few tens of
+  newtons each), so the window costs almost nothing. The arch is 45°, so it prints unsupported.
+- **The floors under the machines are solid.** The vent grid there is removed. The
+  machines draw no air from underneath (#24), their feet no longer cross openings, and
+  the floor is most of what little stiffness the front has (below).
+
+**Count.** Ten printed pieces become six (two trays, two lips, two stops). Fourteen M3
+screws, the adhesive, two couplers and two video cables go; six M4 × 16 and nuts come in.
+
+**Fit is unchanged.** Old and new trays were compared inside the bay volumes: every
+surface a machine, lip, rear stop, ear nut, strap or brick touches is identical. The
+only differences are the four keystone and tie-plate pilots in the tops of the inner
+walls, now solid, and the six bolt counterbores in the right inner wall. `front_lip.stl`
+and `rear_stop.stl` are byte-identical to before.
+
+**Printer.** The owner's printer is now a Bambu Lab H3C: 330 × 320 × 325 mm, against the
+H2D's 350 × 320. Nothing 439 mm long fits it flat except along the diagonal, and then
+only about 20 mm wide, so a one-piece shelf is not possible and a full-width part can
+only be a bar. Both trays fit with their depth along the 330 mm axis (`fits_bed_L/R`).
+The separate rear beam, which needed the diagonal, no longer exists.
+
+#### Is it stiff enough left to right without metal?
+
+Partly. `tools/stiffness.py` is a grillage model of the shelf: the walls, the centre,
+the floors, the strip over each opening and the rear beam as beams, hung from the ears.
+Its assumptions are at the top of the file.
+
+| Front-centre sag, mm: new / after a warm year | PLA | PETG | PETG-CF | PET-CF |
+|---|---|---|---|---|
+| As merged before this change | 2.4 / — | 4.0 / 8.8 | 2.8 / 4.6 | 1.5 / 2.2 |
+| **This change** | 1.8 / — | **3.0 / 6.7** | 2.1 / 3.4 | **1.1 / 1.6** |
+| … with one machine out | 1.2 / — | 2.0 / 4.5 | 1.4 / 2.3 | 0.8 / 1.1 |
+| … plus the strip over each opening carried 40 mm back as a plate | 1.4 / — | 2.4 / 5.2 | 1.6 / 2.7 | 0.9 / 1.3 |
+| … plus a full roof over each machine | 1.0 / — | 1.7 / 3.7 | 1.2 / 1.9 | 0.6 / 0.9 |
+| … plus a 1/8" × 1" steel bar at the top front, one screw per wall | 0.9 / — | 1.1 / 1.3 | 0.9 / 1.1 | 0.7 / 0.8 |
+| … the same bar, two screws per wall | 0.2 / — | 0.2 / 0.3 | 0.2 / 0.2 | 0.2 / 0.2 |
+
+Rear-centre sag is 0.3 mm in PETG: the printed rear beam does its job, and a steel bar
+there would add nothing.
+
+**Why the front is soft, and why fewer or cleverer printed parts can't fix it.** Bending
+stiffness goes with the cube of a member's height. Across the front, each machine fills
+its opening: a 36 mm case in a 44 mm U leaves 3 mm under it and 3.65 mm over it. Any
+printed member crossing the front is that thin, however deep it runs front to back. A
+taller one would have to pass in front of the machine's face or through the machine.
+The only full-height places are the outer walls, the centre and the rear, and the centre
+has to be held up *by* something. It can't lean on the rear beam alone, because the
+weight sits in front of it: the machines' centre of gravity is 92 mm back and the beam
+is at 308. So most of the centre's load ends up on those thin front members. Changing how the shelf is split into parts, joining it differently or making
+the rear stiffer leaves that untouched; the model shows it (ears rigid or free to roll,
+3.0 ± 0.1 mm).
+
+**What does move it:**
+- *Solid floors:* 4.0 → 3.0 mm. Done.
+- *A stiffer plastic.* Sag scales inversely with the material's stiffness, and
+  fibre-filled grades also creep far less. PET-CF gives about 1.1 mm new and 1.6 mm
+  long-term with no metal and no design change. The moduli are data-sheet figures
+  (PETG 2000, PETG-CF 2900, PET-CF 5300 MPa); the long-term column assumes 45 % of that
+  for PETG (D6) and 70 % for the fibre-filled grades, which is an assumption to check.
+- *A steel bar at the top front,* as proposed in #24. It works because steel is 100
+  times stiffer, not because of its shape: the bar is also only 3.2 mm tall. And it only
+  reaches 0.2 mm if it can't tilt where it meets the walls. With one screw per wall it
+  just props the centre and gives 1.1 mm, no better than PET-CF without it.
+
+**Rejected:**
+- *A roof over each machine* (the tray as a tube). The best plastic-only shape, and still
+  1.7 mm in PETG. It needs the tray printed on end or 184 mm of support, hides the ear
+  nuts and rear stops, and covers the bricks.
+- *The 40 mm plate over each opening.* 20 % for a lot of support material.
+- *A second steel bar at the rear* (#24). The printed beam already holds the rear to
+  0.3 mm, and the cable window gives the way out that removing the beam was meant to.
+- *Splitting on the centreline into mirror-image trays.* Mirror images can only meet on a
+  flat face, with nothing for a bolt to pull against but two thin walls with 12 mm of
+  access between them. Giving the whole centre to one tray leaves a trough wide enough
+  to use and puts every bolt head in an open bay.
+- *Gluing, as D34 did.* It works, but bolts are easier to get right and come apart.
+
+**Not decided here: which of those to use.** In plain PETG the front centre droops about
+3 mm, more than the ~0.8 mm gap to the next U down, so it will rest on whatever is
+below. Whether that needs PET-CF trays, the bar, or nothing depends on a measurement
+that hasn't been recorded yet. The test: rack
+the shelf with the bricks in, measure the front centre, add both machines, measure
+again. The model says the machines add 1.2 mm in PLA and 2.0 mm in PETG. If a print
+agrees, the table can be trusted for the choice.
+
+**Tests.** Gone with their parts: every keystone, plug, brace, tie-plate, cable-floor,
+floor-vent and separate-rear-beam check. New, each confirmed to fail on geometry broken
+on purpose:
+- `joint_faces_meet`, `tray_tray`: the trays touch along the joint and don't overlap.
+- `joint_hw_seated`, `joint_bolt_engages`: bolt, head and nut fit, and the bolt passes
+  right through the nut.
+- `joint_nut_insertable`, `joint_nut_cannot_spin`: each nut drops in from above and
+  can't turn. Fails at a 6.5 mm slot (nut won't fit) and at 8.5 (it spins).
+- `joint_heads_flush`, `pullout_R`: no head stands proud where a machine slides.
+- `joint_driver_path`: a hex key reaches every head from the right-hand bay.
+- `joint_voids`, `joint_rings_solid`: the joint's holes and slots keep 1.5 mm from every
+  other hole (it fails with a station moved onto a wall vent or the lip pilot), and each
+  bolt has solid plastic round it.
+- `rear_beam_span`: 3 mm of beam over the window and the floor under it run unbroken
+  from bay to bay.
+- `cable_window_open`, `cable_window_boot`, `trough_clear`, `lead_window`: the cable
+  route is open, and an RJ45 boot passes the window.
+- `fits_bed_L/R`: each tray on a 330 × 320 plate with 5 mm to spare.
+- `ov_tray_*`, `ov_fit_joint_*`: no unsupported overhangs; the control now checks that
+  the strip over the PC opening is caught.

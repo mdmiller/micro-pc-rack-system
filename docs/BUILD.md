@@ -1,8 +1,8 @@
 # Modular 19" Micro-PC Rack System — build guide
 
-A 1U shelf for two 1-litre micro PCs, front-loading, with a stacked keystone bay for
-video pass-through and a rear bay for the power bricks, printed as part of each tray. Mounts on **steel rack
-ears** — there is no printed ear, so no plastic in the critical load path.
+A 1U shelf for two 1-litre micro PCs, front-loading, with a rear bay for the power
+bricks printed as part of each tray. Two trays bolt together down the middle. Mounts on
+**steel rack ears** — there is no printed ear, so no plastic in the critical load path.
 
 Bays accept up to **182 × 183 × 36 mm**: Lenovo ThinkCentre/ThinkStation Tiny, Dell
 OptiPlex Micro, HP EliteDesk Mini. Overall depth ~316 mm. Overall width 439 mm, or
@@ -17,26 +17,37 @@ Source: `cad/rack_1u_micro.scad`. Pre-exported binary meshes in `stl/`; regenera
 
 | Part | Qty | Footprint |
 |---|---|---|
-| `tray_left` / `tray_right` | 1 each | 211 × 316 × 44 mm, brick bay included (D34) |
-| `keystone` | 1 | 49 × 44 × 36 mm |
+| `tray_left` | 1 | 236 × 316 × 44 mm — the left bay, plus the centre trough and its blank face |
+| `tray_right` | 1 | 203 × 316 × 44 mm — the right bay |
 | `rear_stop` | 2 | 64 × 26 × 5 mm |
 | `front_lip` | 2 | 202 × 11 × 6 mm — symmetric, same part both sides |
-| `tie_plate` | 1 | 49 × 30 × 3 mm |
-| `cable_floor` | 1 | 32 × 172 × 3 mm |
-| `rear_beam` | 1 | 417 × 16 × 33 mm — glued into the back of both trays (D34) |
+| `fit_joint_left` / `fit_joint_right` | 1 each | 13 × 28 × 39 mm — test pieces, not part of the shelf |
+
+Six printed pieces in the shelf. There is no keystone module, tie plate, cable floor or
+separate rear beam any more (D35), and nothing is glued.
 
 One rear stop fits every machine. It's a low curb that touches only the bottom 8 mm of
 the rear face, so it doesn't care about case height or where the ports are.
 
-Each tray is 211 × 316 mm, so it needs a bed at least 320 mm on one axis. The rear beam is
-417 mm long and prints top-down along the diagonal of a 325 × 320 area, with ~8 mm to
-spare each side (`tests/run.sh` checks this). The STLs are exported
-in print orientation. In that orientation two features need support: the strip above
-each tray's PC opening, and the keystone flange's two wings. Everything else prints
-without (`tests/run.sh` checks this; D31). Roughly 910 cm³ / 690 g of filament.
+**Printing.** The trays are 316 mm deep. On a Bambu Lab H3C (330 × 320 mm plate), turn
+each tray so its depth runs along the 330 mm axis: that leaves 7 mm at each end instead
+of 2 (`tests/run.sh` checks both trays fit with 5 mm to spare all round). An H2D takes
+them the same way. The STLs are exported in print orientation, floor down. In that
+orientation one feature needs support: the strip above each tray's PC opening.
+Everything else prints without (`tests/run.sh` checks this; D31), including the arch
+over the cable window in the rear beam.
 
-**PETG, ASA or PC-blend — not PLA.** Root bending stress is only 0.73 MPa, so this is
-about creep in a warm rack over months, not about strength.
+About 1,060 cm³ of plastic in all. The left tray is the largest part, somewhere around
+430 g and a long print: check the slicer's figures before starting it.
+
+**Print the two `fit_joint` pieces first.** They are the middle bolt station cut out of
+each tray. Drop two M4 nuts into the slots, bolt the pieces together with two M4 × 16
+and check that the nuts drop to the bottom of their slots and don't turn, that the bolt
+heads sit below the surface, and that the two faces close up with no gap.
+
+**Material.** Not PLA for a shelf that stays in the rack: it creeps when warm. PLA is
+fine for a test fit. The choice among the others is about stiffness, not strength: see
+[How stiff it is](#how-stiff-it-is).
 
 ## Bill of materials
 
@@ -47,29 +58,15 @@ about creep in a warm rack over months, not about strength.
 - 4 × rack screws + cage nuts for the brackets themselves
 
 **Assembly**
-- 4 × M3 × 16 countersunk — keystone module
-- 4 × M3 × 16 countersunk — tie plate
-- 4 × M3 × 8 pan — rear stops
-- 6 × M3 × 6 pan — cable floor to ledges
-- 4 × M3 × 12 pan head — front lips
-- All M3 threads directly into 2.7 mm printed pilots. No inserts anywhere.
-- Structural adhesive suited to your filament, for the rear beam
+- 6 × M4 × 16 button head + 6 × M4 hex nuts — the centre joint
+- 4 × M3 × 8 pan or button head — rear stops
+- 4 × M3 × 12 pan or button head — front lips
+- The M3s thread directly into 2.7 mm printed pilots. No inserts, no glue.
 
 **Other**
-- 2 × keystone couplers, female-female: HDMI or mini-DisplayPort, one per machine
-- 2 × video cables, PC rear port to the back of the jack. **The plug heads must be
-  small.** The jacks are rotated, so each rear plug stands on its long edge, and the two
-  sit on 18.8 mm centres. Use one of:
-  - slim-head HDMI, passive, head ≤ 16 mm wide (e.g. Monoprice Ultra Slim, Cable Matters
-    Ultra Thin);
-  - mini-DP couplers with DP ↔ mini-DP cables (the machines keep their full-size DP ports).
-
-  Standard-head HDMI or DP plugs (~21 mm) collide with each other and with the keystone
-  flange. A standard HDMI plug fits only in the **lower** jack, with a mini-DP above it,
-  and then the cable floor has to start at ~85–90 mm (`cf_y0`). See D26.
 - 4 × velcro straps, 16 mm wide and at least 250 mm long, for the power bricks (two
   loops per brick)
-- Small zip ties (up to 4 mm wide) for the DC and video leads
+- Small zip ties (up to 4 mm wide) for the leads
 
 ## The ear bolts
 
@@ -88,47 +85,56 @@ Tighten **snug, not hard.** The nut bears on the strips of plastic either side o
 slot, and those crush long before an M4 is at full torque. The joint doesn't need clamp
 force: the shelf's weight is carried by the bolt shanks bearing on the slot edges.
 
+## The centre joint
+
+The right tray's inner wall sits flat against the joint wall on the left tray's trough
+and six M4 × 16 bolts hold them together: a low and a high bolt at the front, behind the
+machines, and just ahead of the rear beam. Each nut drops into a slot from the top of
+the trough and can't turn there. Each bolt goes in from inside the right-hand bay with a
+2.5 mm hex key, and its head sits in a counterbore 0.4 mm below the wall, so the machine
+slides past it.
+
+The rear beam is printed in two halves, one on each tray, and the joint makes it one
+beam: that is what holds up the middle of the shelf at the back (D34, D35).
+
+Like the ear bolts: snug, not hard.
+
 ## Assembly
 
 Everything up to racking happens on the bench. Once the shelf is racked, the ear bolts,
-the nuts, the rear-stop screws and the backs of the keystones can't be reached, because
-the U above blocks access from the top.
+the joint bolts, the nuts and the rear-stop screws can't be reached, because the U above
+blocks access from the top and the machines fill the bays.
 
-1. Fit the keystone couplers first. Lay the keystone module face-down on a flat surface
-   and press the couplers in until they click. Once installed, the panel hangs from its
-   top edge only, so don't push couplers into it afterwards.
+1. Stand both trays on a flat surface, side by side. Drop a hex nut into each of the six
+   slots along the trough. Bolt the trays together from inside the right-hand bay,
+   pressing both down flat as you tighten. From here the shelf is one unit; undo the six
+   bolts and it comes apart again.
 2. Slide a square nut into each of the four pockets in each tray's outer wall, from
    inside the bay, and bolt the steel ears on loosely.
-3. Drop the keystone module between the two tray fronts; screw its top flange into both
-   inner walls. Fit the tie plate at the back of the PC bays the same way.
-4. Slide the cable floor in from the rear onto the two ledges between the trays and screw
-   it down (6 screws, all reachable from above).
-   Then, on a flat surface, glue the rear beam into the back of both trays: it sits on the
-   floors between the outer walls, against the ends of the inner walls, and is glued to
-   all three. Let it cure. From here the shelf is one unit.
-5. Set the depth: slide the shelf along the bracket slots until its front sits where you
+3. Set the depth: slide the shelf along the bracket slots until its front sits where you
    want it relative to the ear legs, then tighten all eight M4s snug.
-6. Set the rear stops: slide each machine in from the front, push its rear stop forward
+4. Set the rear stops: slide each machine in from the front, push its rear stop forward
    against the bottom of the rear face, tighten, then slide the machine back out.
-7. Thread the four velcro straps first: each goes down through one slot of a pair, along
+5. Thread the four velcro straps first: each goes down through one slot of a pair, along
    the groove under the floor, and up through the other, so two loops wait in each bay.
    Bricks go in crosswise on top of them, mains-cord ends outboard, DC ends toward the
    centre. The strap row sets each brick's front edge ~25 mm back from the bay front,
-   which keeps that space clear for the machines' rear plugs. Cinch the straps. Mains
-   cords, like the machines' other rear cables, pass over the rear beam.
-8. Plug the video leads into the backs of the couplers (reachable only from above), run
-   them back along the cable floor and through the window in each tray's inner wall behind
-   the machine, and zip-tie them to the slot pairs in the cable floor and the anchors along
-   the inboard edge of each brick bay.
-9. Rack the shelf empty.
-10. Slide each machine in from the front, connect its rear cables, and fit the front lip.
+   which keeps that space clear for the machines' rear plugs. Cinch the straps.
+6. Lay the cables. Each bay has a window into the trough just behind its machine. Fold
+   each brick's spare DC lead into the trough ahead of the windows, and bring the plug
+   back out through the window to the machine. Network and other rear leads go through
+   the same window and back along the trough, out through the arch in the rear beam.
+   Zip-tie anchors run along the trough floor and the inboard edge of each brick bay.
+   Mains cords pass over the rear beam near the outer walls.
+7. Rack the shelf empty.
+8. Slide each machine in from the front, connect its rear cables, and fit the front lip.
 
 ## Servicing
 
 To remove a machine:
 
-1. From behind the rack, unplug its rear cables (power, video, network). The ports are
-   about 130 mm into the shelf, past the brick, so it's a tight reach, but a rare one.
+1. From behind the rack, unplug its rear cables (power, network). The ports are about
+   130 mm into the shelf, past the brick, so it's a tight reach, but a rare one.
 2. Undo the two front-lip screws, lift the lip off, and slide the machine out the front.
 
 To refit, do the reverse: slide the machine in until it meets the rear stop, refit the
@@ -136,9 +142,41 @@ lip, and reconnect its cables from behind.
 
 The shelf doesn't store service loops. These machines have no hot-swappable parts, so
 there's no reason to pull one while it's running, and pulling a machine out with its
-cables attached would need ~200 mm of slack per cable that the bay has no room for.
+cables attached would need ~200 mm of slack per cable. The trough holds the bricks' spare
+DC lead, not a loop long enough for that.
 
 The rear stop stays put. It's a set-once adjustment, not a service item.
+
+## How stiff it is
+
+The shelf hangs from the two ears, 440 mm apart, and the weight sits in between. At the
+back, the rear beam holds the middle up: about 0.3 mm of sag. At the front it can't be
+done the same way, because each machine fills its opening: there is 3 mm of plastic
+under it and 3.65 mm over it, and nothing deeper can cross the front without blocking
+the machine. So the front centre is where the shelf droops. `tools/stiffness.py`
+estimates how much (D35):
+
+| Front-centre sag, two machines and bricks | New | After a warm year |
+|---|---|---|
+| PLA (test prints only) | 1.8 mm | not suitable |
+| PETG | 3.0 mm | ~6.7 mm |
+| PETG-CF | 2.1 mm | ~3.4 mm |
+| PET-CF | 1.1 mm | ~1.6 mm |
+| PETG plus a 1/8" × 1" steel flat bar across the top front, two screws into each wall | 0.2 mm | ~0.3 mm |
+
+The gap to the equipment in the next U down is about 0.8 mm. These are estimates from a
+hand model, the fibre-filled long-term figures most of all. **Measure a printed shelf
+before choosing** (README, open items): if the machines add about what the model says,
+the table holds.
+
+What this means:
+- **Nothing directly below, or a little droop is acceptable:** PETG as designed.
+- **No metal, tight rack:** print both trays in PET-CF or a similar stiff, low-creep
+  fibre-filled filament. It needs a hardened nozzle and dry filament; an H3C has the
+  first and can do the second.
+- **Stiffest:** the steel bar. It is not in this design. It would replace the strip
+  above the openings, and it only works if it can't tilt where it meets the walls, so
+  two screws into each outer wall and into the centre, not one.
 
 ## Customising
 
@@ -151,38 +189,35 @@ openscad -o tray_left.stl -D 'part="tray_left"' cad/rack_1u_micro.scad
 | `dev_w`, `dev_d`, `dev_h` | 182, 183, 36 | device envelope |
 | `stop_h` | 8 | how far up the rear face the rear stop reaches |
 | `dev_depths` | 178, 183 | machine depths the rear stop must reach (Dell 7060 Micro, Lenovo Tiny); the stop adjusts over 175.5–186.5 mm and `tests/run.sh` checks each |
-| `vent_chamfer` | 1.5 | 45° chamfer on the floor vents' top edges so rubber feet ride out instead of catching |
-| `cf_y0` | 50 | where the cable floor starts; the lower rear video plug's head has to clear it |
-| `ks_relief_d`, `ks_relief_w` | 1.0, 9 | relief in the keystone flange underside over the upper rear plug |
-| `ks_brace`, `ks_brace_w` | 12, 3.7 | keystone panel-to-flange braces; wider than 3.7 intrudes on latch travel |
 | `bricks` | 107 × 46 × 29, 128 × 66 × 23 | the power bricks, L × W × T (Lenovo 65 W slim, Dell 90 W); `tests/run.sh` checks each fits the bay and sits under the strap band |
 | `strap_y`, `bb_clear` | 48, 25 | the velcro slot row, and where it puts the bricks' front edges; move both for a much deeper brick |
 | `brk_row_z`, `brk_row_dz` | 9.4, 23.8 | bracket hole rows — change these if your brackets measure differently |
 | `wall_o` | 11 | outer wall; must stay thick enough to hold the ear-bolt pockets |
 | `nut_s`, `nut_clr`, `skin_t` | 7.0, 0.4, 7.3 | square nut size, its pocket clearance (the nut's 9.9 mm diagonal must not fit), and the solid skin the bolt passes through |
 | `ear_c0`, `ear_travel` | 22, 16 | first bracket hole column at mid-travel, and the fore-aft travel of the slots |
-| `bb_depth`, `bb_rear` | 82, 16 | brick bay depth, and the strip behind it that the rear beam fills; the beam's depth is most of the shelf's stiffness (D34) |
-| `rb_top` | 33 | rear beam top, set from the tallest entry in `bricks`; the rear is open above it for air and cables, and a taller beam is stiffer (D34) |
-| `ks_gap` | 4 | vertical gap between the stacked keystone apertures |
-| `key_w` | 33 | keystone column width; 33 is the narrowest the braced jacks allow (D28) |
-| `ks_clr`, `ks_chamfer` | 0.5, 0.5 | keystone panel side clearance, and the chamfer on its face-down edges and apertures |
-| `ledge_w` | 8 | cable-floor ledges; below ~8 the M3 pilot's inboard wall gets thin enough to split |
+| `bb_depth`, `bb_rear` | 82, 16 | brick bay depth, and the rear beam's depth behind it; a deeper shelf has to stay inside the printer's plate (`fits_bed` tests) |
+| `rb_top` | 33 | rear beam top, set from the tallest entry in `bricks`; the rear is open above it for air and cables (D34) |
+| `win_cap` | 4 | rear beam left over the crown of the cable window; less opens the window and weakens the beam at the centre |
+| `trough_w` | 33 | the centre trough; with the walls and bays it sets the 439 mm body width (D28) |
+| `jw` | 5 | the trough's joint wall, which the right tray bolts to |
+| `j_y`, `j_z` | 24 / 190 / 286, 10 / 31 | joint bolt stations and heights; `tests/run.sh` checks they clear every other hole and can be reached |
+| `j_nut_w`, `j_nut_t`, `j_cb_d`, `j_cb_h` | 7.3, 3.5, 8.4, 2.6 | nut slot and bolt-head counterbore; adjust these from the `fit_joint` print |
 | `rack_open`, `rack_margin` | 450.85, 2.0 | measured rail opening and the clearance `tests/run.sh` enforces across the ear-bolt heads |
 
 ## Known limitations
 
+- **Sag at the front centre:** see [How stiff it is](#how-stiff-it-is).
 - **Thermal:** both machines exhaust rearward toward the brick bay. There's a ~40 mm gap
   behind each machine (17 mm to the tray's rear edge plus the 25 mm kept clear at the
   front of the bay), an open vent grid under the bricks and an open rear, but two adapters sitting in
   a 1U exhaust stream is not a configuration I can promise runs cool. The bays are part of
-  the trays (D34), so moving the bricks to their own U means a different shelf.
+  the trays (D34), so moving the bricks to their own U means a different shelf. The floor
+  under each machine is solid: the machines this was fitted with don't draw air from
+  underneath (D35).
 - The bays are laid out for the two calipered bricks (Lenovo 65 W slim 107 × 46 × 29 mm,
   Dell 90 W 128 × 66 × 23; ~11 mm of headroom over the taller one). A different adapter
   needs to be 31–77 mm front to back to sit under the strap band and inside the bay, and
   under ~37 mm tall with a strap over it. Add it to `bricks` and `tests/run.sh` checks both.
-- Verified against the bracket drawing, not against a bracket in hand. Check the 23.8 mm
-  row spacing (`brk_row_dz`) and the bend-to-first-hole distance (`ear_c0`) with calipers
-  before printing both trays; each is a one-parameter fix.
-- Front-rail mounting only. The numbers say that's fine — 0.4 mm of creep deflection over
-  a warm year — but an asymmetrically loaded shelf will still twist slightly, which is
-  what the tie plate and rear beam are there to resist.
+- The Dell 7060 Micro only clears the front opening with its rubber feet off (#24).
+- Front-rail mounting only. The cantilever is fine — 0.4 mm of creep deflection over a
+  warm year (D6) — it's the span between the ears that sags.
